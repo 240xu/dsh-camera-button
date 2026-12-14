@@ -1,6 +1,6 @@
 {
   "name": "dsh-camera-button",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Camera button for the DSH conversation composer.",
   "type": "module",
   "license": "MIT",
