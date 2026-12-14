@@ -41,6 +41,68 @@ window.__ModuleLoader__.load({
       '.dsh-composer-camera-picker{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none;}',
     ].join('');
 
+    const MAX_PIXELS = 2048 * 2048;
+
+    function scaledSize(width, height, maxPixels) {
+      const total = width * height;
+      if (total <= maxPixels) return null;
+      const scale = Math.sqrt(maxPixels / total);
+      return {
+        width: Math.max(1, Math.round(width * scale)),
+        height: Math.max(1, Math.round(height * scale)),
+      };
+    }
+
+    function loadBitmap(file) {
+      if (typeof createImageBitmap === 'function') return createImageBitmap(file);
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+          URL.revokeObjectURL(url);
+          resolve(image);
+        };
+        image.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error('decode failed'));
+        };
+        image.src = url;
+      });
+    }
+
+    async function shrinkPhoto(file) {
+      if (file.type === 'image/gif' || file.type === 'image/svg+xml') return file;
+      let bitmap;
+      try {
+        bitmap = await loadBitmap(file);
+      } catch {
+        return file;
+      }
+      const width = bitmap.width;
+      const height = bitmap.height;
+      const target = scaledSize(width, height, MAX_PIXELS);
+      if (target === null) {
+        if (typeof bitmap.close === 'function') bitmap.close();
+        return file;
+      }
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = target.width;
+        canvas.height = target.height;
+        const context = canvas.getContext('2d');
+        if (context === null) return file;
+        context.drawImage(bitmap, 0, 0, target.width, target.height);
+        const mediaType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, mediaType, 0.9));
+        if (blob === null) return file;
+        return new File([blob], file.name, { type: blob.type, lastModified: Date.now() });
+      } catch {
+        return file;
+      } finally {
+        if (typeof bitmap.close === 'function') bitmap.close();
+      }
+    }
+
     function formatBytes(bytes) {
       if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) return '0 B';
       const units = ['B', 'KB', 'MB', 'GB'];
@@ -178,7 +240,9 @@ window.__ModuleLoader__.load({
         const input = event.currentTarget;
         const picked = input.files === null ? [] : Array.from(input.files);
         input.value = '';
-        if (picked.length > 0) addPhoto(picked[0]);
+        if (picked.length === 0) return;
+        const pickedFile = picked[0];
+        shrinkPhoto(pickedFile).then((file) => addPhoto(file), () => addPhoto(pickedFile));
       };
 
       const openPicker = () => {
