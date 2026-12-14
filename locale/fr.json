@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Appareil photo du composeur",
+    "description": "Ajoute un bouton appareil photo à la rangée d'outils du composeur de conversation. Sur mobile, il ouvre l'appareil photo du système et la photo prise rejoint le brouillon courant comme pièce jointe image ; sur ordinateur, il se replie sur le choix d'un fichier image. La photo reste dans le brouillon du navigateur jusqu'à l'envoi, puis elle est téléversée vers l'hôte DSH comme pièce jointe du message, dans les limites de nombre et de taille d'images de la conversation.",
+    "detail": "docs/DETAIL.md"
+  }
+}

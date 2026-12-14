@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Cámara del compositor",
+    "description": "Añade un botón de cámara a la fila de herramientas del compositor de conversación. En el móvil abre la cámara del sistema y la foto capturada entra en el borrador actual como adjunto de imagen; en el escritorio se reduce a elegir un archivo de imagen. La foto permanece en el borrador del navegador hasta el envío y entonces se sube al host de DSH como adjunto del mensaje, con los límites de cantidad y tamaño de imágenes de la conversación.",
+    "detail": "docs/DETAIL.md"
+  }
+}

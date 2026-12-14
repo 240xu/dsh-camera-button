@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Composer-Kamera",
+    "description": "Fügt der Werkzeugleiste des Konversations-Composers eine Kamerataste hinzu. Auf dem Telefon öffnet sie die Systemkamera, und das aufgenommene Foto gelangt als Bildanhang in den aktuellen Entwurf; auf dem Desktop wird daraus die Auswahl einer Bilddatei. Das Foto bleibt bis zum Senden im Browser-Entwurf und wird dann als Nachrichtenanhängsel zum DSH-Host hochgeladen, begrenzt durch die Bildanzahl und -größe der Konversation.",
+    "detail": "docs/DETAIL.md"
+  }
+}

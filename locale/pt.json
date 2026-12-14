@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Câmera do compositor",
+    "description": "Adiciona um botão de câmera à linha de ferramentas do compositor de conversa. No celular ele abre a câmera do sistema e a foto tirada entra no rascunho atual como anexo de imagem; no desktop passa a ser a escolha de um arquivo de imagem. A foto fica no rascunho do navegador até o envio e então é enviada ao host DSH como anexo da mensagem, respeitando os limites de quantidade e tamanho de imagens da conversa.",
+    "detail": "docs/DETAIL.md"
+  }
+}

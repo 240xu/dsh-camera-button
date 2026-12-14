@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Composer camera",
+    "description": "Adds a camera button to the conversation composer tool row. On a phone it opens the system camera; the captured photo enters the current draft as an image attachment. On desktop it falls back to picking an image file. Photos stay in the browser draft until the message is sent, then upload to the DSH Host as message attachments, subject to the conversation's image count and size limits.",
+    "detail": "docs/DETAIL.md"
+  }
+}

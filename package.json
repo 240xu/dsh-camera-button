@@ -1,0 +1,64 @@
+{
+  "name": "dsh-camera",
+  "version": "0.1.0",
+  "description": "Camera button for the DSH conversation composer.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "240xu",
+    "url": "https://github.com/240xu"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/240xu/dsh-camera.git"
+  },
+  "homepage": "https://github.com/240xu/dsh-camera#readme",
+  "bugs": {
+    "url": "https://github.com/240xu/dsh-camera/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "cordis",
+    "cordis-plugin",
+    "camera",
+    "image-upload",
+    "composer",
+    "web-ui"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
