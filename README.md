@@ -1,8 +1,8 @@
-# dsh-camera
+# dsh-camera-button
 
 A camera button for the [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness) conversation composer. It adds a 📷 button to `conversation.input.left`; tapping it opens the device camera (`capture="environment"`) and the photo becomes a normal image attachment in the current draft.
 
-> Installable from npm as [`dsh-camera`](https://www.npmjs.com/package/dsh-camera).
+> Installable from npm as [`dsh-camera-button`](https://www.npmjs.com/package/dsh-camera-button).
 
 ## Screenshot
 
@@ -28,16 +28,16 @@ The button sits to the right of the `+` button in the composer tool row. A captu
 Install from npm through the Plugin Manager:
 
 ```bash
-dsh plugin install dsh-camera
+dsh plugin install dsh-camera-button
 ```
 
 Or add it to the profile and link a local checkout:
 
 ```bash
-pnpm add link:/path/to/dsh-camera
+pnpm add link:/path/to/dsh-camera-button
 ```
 
-Either way, add `dsh-camera` to `dsh.profile.bundles` in the profile `package.json`, then reload the Web UI. The camera button appears in the composer toolbar.
+Either way, add `dsh-camera-button` to `dsh.profile.bundles` in the profile `package.json`, then reload the Web UI. The camera button appears in the composer toolbar.
 
 ## Files
 

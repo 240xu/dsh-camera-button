@@ -1,5 +1,5 @@
 {
-  "name": "dsh-camera",
+  "name": "dsh-camera-button",
   "version": "0.1.0",
   "description": "Camera button for the DSH conversation composer.",
   "type": "module",
@@ -10,11 +10,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/240xu/dsh-camera.git"
+    "url": "git+https://github.com/240xu/dsh-camera-button.git"
   },
-  "homepage": "https://github.com/240xu/dsh-camera#readme",
+  "homepage": "https://github.com/240xu/dsh-camera-button#readme",
   "bugs": {
-    "url": "https://github.com/240xu/dsh-camera/issues"
+    "url": "https://github.com/240xu/dsh-camera-button/issues"
   },
   "keywords": [
     "deepseek-harness",

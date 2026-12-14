@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-camera',
+  id: 'dsh-camera-button',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
